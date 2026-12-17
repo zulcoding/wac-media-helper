@@ -16,6 +16,9 @@ class MainActivity : Activity() {
     private lateinit var prefs: SharedPreferences
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        try { buildUi() } catch (e: Throwable) { setContentView(TextView(this).apply { text = "WAC Media Helper\nError: " + e.message; textSize = 18f; setPadding(48,48,48,48) }) }
+    }
+    private fun buildUi() {
         prefs = getSharedPreferences("wac-media", MODE_PRIVATE)
         val pad = (16 * resources.displayMetrics.density).toInt()
         val root = LinearLayout(this).apply {
