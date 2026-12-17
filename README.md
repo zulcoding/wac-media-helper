@@ -5,9 +5,13 @@ Android helper app (prototype) that uploads minimized WhatsApp media
 hash-first dedupe and resumable tus uploads, with a light background
 queue (WorkManager) and full Watched/Uploaded transparency.
 
-Status: **prototype / plan under review** — not published, not production.
-Server foundation (tus endpoint, check-hashes, matching review) is being
-built in the wac server; this repo holds the Android client + plan docs.
+Status: **prototype, build not yet verified** — not published, not production.
+Plan reviewed to 92/100; server foundation phase 1 (tus endpoint,
+check-hashes, matching review) is live in the wac server. Android update
+code (TusClient, HashFirst, Minimize, UploadWorker, WatchedScreen) is in
+this repo but has not been build-verified yet (no Android SDK in the
+build VM; needs Android Studio/AI Studio build + on-device test).
+See `docs/ANDROID-UPDATE.md`.
 
 ## Design summary
 - No bulk zip. Originals stay on the phone; minimized versions upload.
