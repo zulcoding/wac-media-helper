@@ -7,11 +7,12 @@ android {
     compileSdk = 34
     defaultConfig {
         applicationId = "id.rizeva.wacmedia"
-        minSdk = 26
+        minSdk = 24
         targetSdk = 34
-        versionCode = 2
-        versionName = "0.1.1-debug"
+        versionCode = 3
+        versionName = "0.1.2-debug"
     }
+    signingConfigs { getByName("debug") { enableV1Signing = true; enableV2Signing = true; enableV3Signing = true } }
     buildTypes { release { isMinifyEnabled = false } }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
     kotlinOptions { jvmTarget = "17" }
